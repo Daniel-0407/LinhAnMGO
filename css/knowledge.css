@@ -1,0 +1,415 @@
+/* =====================================================
+   KNOWLEDGE PAGE STYLES
+===================================================== */
+
+/* =====================================================
+   KNOWLEDGE HERO / BREADCRUMB
+===================================================== */
+
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.breadcrumb-item a {
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--primary-color);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.breadcrumb-separator {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.knowledge-hero {
+    padding: 60px 0;
+    background-color: var(--background-light);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.knowledge-hero .container {
+    text-align: center;
+}
+
+.knowledge-hero .page-title {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.knowledge-hero .page-subtitle {
+    font-size: 18px;
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   KNOWLEDGE FILTER TABS
+===================================================== */
+
+.knowledge-filter {
+    padding: 30px 0;
+}
+
+.knowledge-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.knowledge-tab {
+    padding: 12px 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    background: white;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.knowledge-tab:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.knowledge-tab.active {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+}
+
+/* =====================================================
+   KNOWLEDGE ARTICLES GRID
+===================================================== */
+
+.knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding: 40px 0;
+}
+
+.knowledge-article {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.knowledge-article:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.article-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: var(--background-light);
+}
+
+.article-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.knowledge-article:hover .article-image img {
+    transform: scale(1.08);
+}
+
+.article-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 14px;
+    background: var(--primary-color);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+.article-content {
+    padding: 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-category {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.article-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+.article-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.article-title a:hover {
+    color: var(--primary-color);
+}
+
+.article-excerpt {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    flex: 1;
+    display: -webkit-box;
+    line-clamp: 3;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.article-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.article-meta i {
+    margin-right: 6px;
+    color: var(--primary-color);
+}
+
+.article-read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.article-read-more:hover {
+    gap: 10px;
+}
+
+/* =====================================================
+   KNOWLEDGE CTA
+===================================================== */
+
+.knowledge-cta {
+    padding: 60px 0;
+    background-color: var(--primary-color);
+    text-align: center;
+}
+
+.knowledge-cta .container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.knowledge-cta h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 16px;
+}
+
+.knowledge-cta p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   TABLET RESPONSIVE (≤1200px)
+===================================================== */
+
+@media screen and (max-width: 1200px) {
+    .knowledge-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .knowledge-hero .page-title {
+        font-size: 34px;
+    }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE (≤992px)
+===================================================== */
+
+@media screen and (max-width: 992px) {
+
+    .knowledge-hero {
+        padding: 40px 0;
+    }
+
+    .knowledge-hero .page-title {
+        font-size: 28px;
+    }
+
+    .knowledge-hero .page-subtitle {
+        font-size: 15px;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 30px 0;
+    }
+
+    .article-image {
+        height: 180px;
+    }
+
+    .article-content {
+        padding: 20px;
+    }
+
+    .article-title {
+        font-size: 16px;
+    }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE (≤768px)
+===================================================== */
+
+@media screen and (max-width: 768px) {
+
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 0;
+    }
+
+    .article-image {
+        height: 160px;
+    }
+
+    .article-content {
+        padding: 18px;
+    }
+
+    .article-title {
+        font-size: 16px;
+    }
+
+    .article-excerpt {
+        font-size: 13px;
+    }
+
+    .knowledge-cta h2 {
+        font-size: 26px;
+    }
+
+    .knowledge-cta p {
+        font-size: 14px;
+    }
+}
+
+/* =====================================================
+   SMALL MOBILE (≤480px)
+===================================================== */
+
+@media screen and (max-width: 480px) {
+
+    .knowledge-hero {
+        padding: 30px 0;
+    }
+
+    .knowledge-hero .page-title {
+        font-size: 24px;
+    }
+
+    .knowledge-hero .page-subtitle {
+        font-size: 14px;
+    }
+
+    .knowledge-tabs {
+        gap: 6px;
+    }
+
+    .knowledge-tab {
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+    .article-image {
+        height: 150px;
+    }
+
+    .article-content {
+        padding: 16px;
+    }
+
+    .article-category {
+        font-size: 11px;
+    }
+
+    .article-title {
+        font-size: 15px;
+    }
+
+    .article-excerpt {
+        font-size: 12px;
+    }
+
+    .article-meta {
+        font-size: 11px;
+    }
+
+    .article-read-more {
+        font-size: 12px;
+    }
+}

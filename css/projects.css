@@ -1,0 +1,625 @@
+/* =====================================================
+   PROJECTS PAGE STYLES
+===================================================== */
+
+/* =====================================================
+   PAGE HERO / BREADCRUMB
+===================================================== */
+
+.page-hero {
+    padding: 35px 0;
+    background-color: var(--background-light);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.breadcrumb-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.breadcrumb-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.breadcrumb-item a {
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--primary-color);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.breadcrumb-separator {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   1. PROJECT STATS
+===================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    transition: var(--transition);
+}
+
+.stat-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-color);
+}
+
+.stat-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--border-radius-md);
+    background: var(--primary-light);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.stat-content {
+    flex: 1;
+}
+
+.stat-number {
+    display: block;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   2. PROJECT FILTERS
+===================================================== */
+
+.filters-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+}
+
+.filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    background: white;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.filter-tab:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.filter-tab.active {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: white;
+}
+
+.filter-search {
+    position: relative;
+    min-width: 280px;
+    flex: 1;
+    max-width: 400px;
+}
+
+.filter-search i {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.filter-search input {
+    width: 100%;
+    padding: 12px 16px 12px 48px;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    font-size: 13px;
+    background: var(--background-light);
+    transition: var(--transition);
+}
+
+.filter-search input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.1);
+    background: white;
+}
+
+
+/* =====================================================
+   3. PROJECT GRID
+===================================================== */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
+}
+
+.project-image {
+    position: relative;
+    height: 240px;
+    overflow: hidden;
+    background: var(--background-light);
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.08);
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 60%);
+    display: flex;
+    align-items: flex-end;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.btn-view-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: white;
+    color: var(--primary-color);
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    transform: translateY(10px);
+    transition: var(--transition);
+    box-shadow: var(--shadow-md);
+}
+
+.project-card:hover .btn-view-detail {
+    transform: translateY(0);
+}
+
+.btn-view-detail:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.project-category {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    z-index: 2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.project-category.residential { background: #3B82F6; }
+.project-category.commercial { background: #8B5CF6; }
+.project-category.industrial { background: #F59E0B; }
+.project-category.public { background: #10B981; }
+
+.project-info {
+    padding: 24px;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.project-meta i {
+    margin-right: 6px;
+    color: var(--primary-color);
+}
+
+.project-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.project-title a:hover {
+    color: var(--primary-color);
+}
+
+.project-description {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.project-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.project-specs span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--background-light);
+    border-radius: var(--border-radius-sm);
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.project-specs span i {
+    color: var(--primary-color);
+    font-size: 13px;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color);
+    font-size: 13px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.project-link:hover {
+    gap: 12px;
+}
+
+
+/* =====================================================
+   4. LOAD MORE BUTTON
+===================================================== */
+
+.btn-lg {
+    padding: 16px 40px;
+    font-size: 16px;
+}
+
+.text-center { text-align: center; }
+
+
+/* =====================================================
+   5. TABLET RESPONSIVE (≤1200px)
+===================================================== */
+
+@media screen and (max-width: 1200px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .filter-tabs {
+        gap: 6px;
+    }
+
+    .filter-tab {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .filter-search {
+        min-width: 200px;
+    }
+}
+
+
+/* =====================================================
+   6. MOBILE RESPONSIVE (≤992px)
+===================================================== */
+
+@media screen and (max-width: 992px) {
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .filters-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .filter-tabs {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-tab {
+        flex-shrink: 0;
+    }
+
+    .filter-search {
+        width: 100%;
+        max-width: none;
+    }
+
+    .project-image {
+        height: 200px;
+    }
+}
+
+
+/* =====================================================
+   7. MOBILE RESPONSIVE (≤768px)
+===================================================== */
+
+@media screen and (max-width: 768px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .stat-item {
+        padding: 20px;
+    }
+
+    .stat-number {
+        font-size: 28px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .project-image {
+        height: 180px;
+    }
+
+    .project-overlay {
+        opacity: 1;
+        visibility: visible;
+        background: linear-gradient(to top, rgba(0,0,0,0.7), transparent 50%);
+    }
+
+    .btn-view-detail {
+        transform: none;
+        width: 100%;
+        justify-content: center;
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .project-info {
+        padding: 18px;
+    }
+
+    .project-title {
+        font-size: 16px;
+    }
+
+    .project-description {
+        -webkit-line-clamp: 3;
+    }
+
+    .project-specs {
+        gap: 8px;
+    }
+
+    .project-specs span {
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    .filters-toolbar {
+        padding: 14px;
+    }
+}
+
+
+/* =====================================================
+   8. SMALL MOBILE (≤480px)
+===================================================== */
+
+@media screen and (max-width: 480px) {
+
+    .page-hero {
+        padding: 25px 0;
+    }
+
+    .page-title {
+        font-size: 22px;
+    }
+
+    .page-subtitle {
+        font-size: 13px;
+    }
+
+    .stat-item {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .stat-number {
+        font-size: 24px;
+    }
+
+    .filter-tab {
+        padding: 8px 12px;
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .filter-tab i {
+        font-size: 12px;
+    }
+
+    .filter-search input {
+        padding: 10px 14px 10px 40px;
+        font-size: 12px;
+    }
+
+    .filter-search i {
+        left: 12px;
+        font-size: 14px;
+    }
+
+    .project-image {
+        height: 160px;
+    }
+
+    .project-category {
+        top: 12px;
+        left: 12px;
+        padding: 5px 10px;
+        font-size: 11px;
+    }
+
+    .project-info {
+        padding: 16px;
+    }
+
+    .project-meta {
+        flex-direction: column;
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .project-title {
+        font-size: 15px;
+    }
+
+    .project-description {
+        font-size: 12px;
+    }
+
+    .project-specs {
+        gap: 6px;
+    }
+
+    .project-specs span {
+        padding: 4px 8px;
+        font-size: 10px.
+    }
+
+    .btn-lg {
+        padding: 14px 28px;
+        font-size: 15px.
+    }
+}

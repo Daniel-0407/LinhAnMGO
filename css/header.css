@@ -1,0 +1,482 @@
+/* =====================================================
+   HEADER & TOP BAR STYLES
+===================================================== */
+
+/* =====================================================
+   1. TOP BAR
+===================================================== */
+
+.top-bar {
+    width: 100%;
+    min-height: 42px;
+    background: var(--primary-dark);
+    color: white;
+    font-size: 13px;
+}
+
+.top-bar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 42px;
+    gap: 20px;
+}
+
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.top-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.top-bar-item i {
+    font-size: 17px;
+}
+
+.top-bar-divider {
+    opacity: 0.6;
+}
+
+.top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.top-bar-right a:hover {
+    color: var(--secondary-color);
+}
+
+
+/* =====================================================
+   2. HEADER & NAVIGATION
+===================================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background-color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 86px;
+    gap: 25px;
+}
+
+
+/* Logo */
+
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-image {
+    display: block;
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo-content h1 {
+    color: var(--primary-color);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.logo-content p {
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-primary);
+}
+
+
+/* Navigation */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-item {
+    position: relative;
+    padding: 30px 0;
+}
+
+.nav-item > a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.nav-item > a i {
+    font-size: 11px;
+}
+
+.nav-item:hover > a,
+.nav-item.active > a {
+    color: var(--primary-color);
+}
+
+.nav-item.active::after {
+    content: "";
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 5px;
+}
+
+
+/* Submenu Dropdown */
+
+.nav-item {
+    position: relative;
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: var(--transition);
+    z-index: 1000;
+    padding: 10px 0;
+    margin-top: 8px;
+}
+
+/* Desktop: show submenu on hover */
+@media screen and (min-width: 769px) {
+    .nav-item:hover .submenu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile: show submenu when parent has .submenu-open */
+.has-submenu.submenu-open .submenu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: none;
+    margin-top: 0;
+    width: 100%;
+    background: var(--background-light);
+}
+
+.submenu li {
+    list-style: none;
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px 20px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.submenu li a:hover {
+    background: var(--background-light);
+    color: var(--primary-color);
+    padding-left: 24px;
+}
+
+/* Submenu toggle button (mobile only) */
+.submenu-toggle {
+    display: none;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 12px 0;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.submenu-toggle i {
+    transition: transform 0.3s ease;
+}
+
+.submenu-toggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+/* Show submenu-toggle on mobile */
+@media screen and (max-width: 768px) {
+    .submenu-toggle {
+        display: flex;
+    }
+}
+
+
+/* Header Actions */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-left: auto;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    width: 320px;
+    height: 44px;
+    padding: 0 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    background-color: var(--background-light);
+}
+
+.search-form input {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 13px;
+}
+
+.search-form button {
+    color: var(--text-primary);
+    font-size: 19px;
+}
+
+.search-form button:hover {
+    color: var(--primary-color);
+}
+
+.mobile-menu-button {
+    display: none;
+    color: var(--text-primary);
+    font-size: 25px;
+}
+
+
+/* =====================================================
+   3. MOBILE NAVIGATION (≤992px)
+===================================================== */
+
+@media screen and (max-width: 992px) {
+
+    .top-bar-left {
+        gap: 12px;
+    }
+
+    .top-bar-item {
+        font-size: 11px;
+    }
+
+    .header-container {
+        min-height: 75px;
+    }
+
+    .main-navigation {
+        display: none;
+    }
+
+    .main-navigation.active {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: var(--shadow-md);
+        padding: 20px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .nav-menu {
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+    }
+
+    .nav-item {
+        padding: 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-item:last-child {
+        border-bottom: none;
+    }
+
+    .nav-item > a {
+        padding: 15px 0;
+        justify-content: space-between;
+    }
+
+    .nav-item.active::after {
+        display: none;
+    }
+
+    .mobile-menu-button {
+        display: block;
+    }
+
+    .mobile-menu-button[aria-expanded="true"] i::before {
+        content: "\f00d"; /* fa-xmark */
+    }
+
+    .main-navigation.active {
+        padding: 15px;
+    }
+
+    .nav-item > a {
+        padding: 12px 0;
+        font-size: 15px;
+    }
+}
+
+
+/* =====================================================
+   4. TABLET RESPONSIVE (≤1200px)
+===================================================== */
+
+@media screen and (max-width: 1200px) {
+
+    .nav-menu {
+        gap: 16px;
+    }
+
+    .header-container {
+        gap: 15px;
+    }
+
+    .search-form {
+        width: 240px;
+    }
+
+    .logo-content h1 {
+        font-size: 24px;
+    }
+}
+
+
+/* =====================================================
+   5. MOBILE RESPONSIVE (≤768px)
+===================================================== */
+
+@media screen and (max-width: 768px) {
+
+    .top-bar-left {
+        display: none;
+    }
+
+    .top-bar-container {
+        justify-content: center;
+        min-height: 36px;
+    }
+
+    .top-bar-right {
+        font-size: 12px;
+    }
+
+    .header-container {
+        min-height: 70px;
+    }
+
+    .logo-image {
+        width: 48px;
+        height: 48px;
+    }
+
+    .logo-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 21px;
+    }
+
+    .logo-content h1 {
+        font-size: 21px;
+    }
+
+    .logo-content p {
+        font-size: 10px;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+    .search-form {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        justify-content: center;
+        border: none;
+        background: transparent;
+    }
+
+    .search-form input {
+        display: none;
+    }
+
+    .search-form button {
+        font-size: 19px;
+    }
+}
+
+
+/* =====================================================
+   6. SMALL MOBILE (≤480px)
+===================================================== */
+
+@media screen and (max-width: 480px) {
+
+    .logo-content h1 {
+        font-size: 19px;
+    }
+
+    .logo-content p {
+        font-size: 9px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+}
